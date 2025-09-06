@@ -1,0 +1,181 @@
+.magic-portal {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin: auto;
+}
+
+.portal-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Magic Circle Styles */
+.magic-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: rotate 8s linear infinite;
+}
+
+.circle-outer {
+  fill: none;
+  stroke: var(--cyber-blue);
+  stroke-width: 2;
+  stroke-dasharray: 10;
+  animation: dashRotate 3s linear infinite;
+}
+
+.circle-inner {
+  fill: none;
+  stroke: var(--cyber-pink);
+  stroke-width: 1.5;
+  stroke-dasharray: 8;
+  animation: dashRotate 4s linear infinite reverse;
+}
+
+.magic-symbol {
+  fill: var(--cyber-green);
+  opacity: 0.8;
+  animation: symbolPulse 2s ease-in-out infinite;
+}
+
+.runic-circle {
+  fill: none;
+  stroke: var(--cyber-blue);
+  stroke-width: 0.5;
+  stroke-dasharray: 2;
+  opacity: 0.6;
+  animation: runicRotate 5s linear infinite;
+}
+
+.energy-line {
+  stroke: var(--cyber-pink);
+  stroke-width: 0.5;
+  opacity: 0.4;
+  animation: energyPulse 1.5s ease-in-out infinite;
+}
+
+/* Glowing Orb */
+.magic-orb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, var(--cyber-blue) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: orbPulse 2s ease-in-out infinite;
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--cyber-green);
+  border-radius: 50%;
+  animation: particleFloat 2s ease-in-out infinite;
+  animation-delay: var(--delay);
+  transform-origin: center;
+  transform: rotate(var(--angle)) translateY(-25px);
+}
+
+/* Energy Waves */
+.energy-waves {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.wave {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--cyber-blue);
+  border-radius: 50%;
+  animation: waveExpand 2s ease-out infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+/* Animations */
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dashRotate {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 30;
+  }
+}
+
+@keyframes symbolPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+@keyframes runicRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes energyPulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 20px var(--cyber-blue);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    box-shadow: 0 0 30px var(--cyber-blue);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: rotate(var(--angle)) translateY(-25px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: rotate(var(--angle)) translateY(-35px) scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+@keyframes waveExpand {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 0.8;
+  }
+  100% {
+    width: 100px;
+    height: 100px;
+    opacity: 0;
+  }
+}

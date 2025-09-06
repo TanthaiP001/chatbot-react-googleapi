@@ -1,0 +1,101 @@
+.chat-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.chat-window {
+  position: absolute;
+  bottom: 80px;
+  right: 0;
+  width: 360px;
+  height: 600px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideIn 0.3s ease-out;
+}
+
+.chat-toggle-button {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  background: var(--cyber-dark);
+  border: 2px solid var(--cyber-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--cyber-blue);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-toggle-button::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--cyber-pink), var(--cyber-blue), var(--cyber-green));
+  z-index: -1;
+  animation: borderGlow 3s linear infinite;
+}
+
+.chat-toggle-button:hover {
+  transform: scale(1.05);
+  color: var(--cyber-green);
+  border-color: var(--cyber-green);
+  text-shadow: 0 0 10px var(--cyber-green);
+}
+
+.chat-toggle-button.active {
+  background: var(--cyber-dark);
+  color: var(--cyber-pink);
+  border-color: var(--cyber-pink);
+  text-shadow: 0 0 10px var(--cyber-pink);
+}
+
+@keyframes borderGlow {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.chat-icon {
+  font-size: 28px;
+}
+
+.close-icon {
+  font-size: 40px;
+  line-height: 20px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-window {
+    width: calc(100vw - 40px);
+    height: calc(100vh - 100px);
+    bottom: 80px;
+    right: 20px;
+  }
+}

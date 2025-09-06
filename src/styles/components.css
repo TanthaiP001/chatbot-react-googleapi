@@ -1,0 +1,6 @@
+/* Import all component styles */
+@import './navbar.css';
+@import './chat.css';
+@import './animated-title.css';
+@import './chat-widget.css';
+@import './magic-portal.css';

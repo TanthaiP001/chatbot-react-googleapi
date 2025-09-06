@@ -1,0 +1,195 @@
+.animated-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 1;
+}
+
+.cyber-title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.cyber-glitch {
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--cyber-pink);
+  text-shadow: 
+    4px 4px var(--cyber-blue),
+    -4px -4px var(--cyber-green);
+  position: relative;
+  animation: glitch 3s infinite;
+  letter-spacing: 4px;
+  transform: skew(-5deg);
+  margin-right: 20px;
+}
+
+.cyber-glitch::before,
+.cyber-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.cyber-glitch::before {
+  color: var(--cyber-blue);
+  animation: glitch-effect 3s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+  transform: translate(-4px, -4px);
+  text-shadow: 2px 2px var(--cyber-pink);
+}
+
+.cyber-glitch::after {
+  color: var(--cyber-green);
+  animation: glitch-effect 2s infinite reverse;
+  clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+  transform: translate(4px, 4px);
+  text-shadow: -2px -2px var(--cyber-pink);
+}
+
+.agent-text {
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--cyber-blue);
+  text-shadow: 
+    0 0 20px var(--cyber-blue),
+    0 0 40px var(--cyber-pink),
+    0 0 60px var(--cyber-green);
+  animation: magic-pulse 2s infinite;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  margin-top: 20px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cyber-line {
+  display: inline-block;
+  color: var(--cyber-blue);
+  font-size: 1.4rem;
+  letter-spacing: 4px;
+  animation: typing 4s steps(40) infinite;
+  border-right: 4px solid var(--cyber-pink);
+  white-space: nowrap;
+  margin: 0 auto;
+  max-width: fit-content;
+  text-shadow: 
+    0 0 10px var(--cyber-blue),
+    0 0 20px var(--cyber-green);
+  font-weight: bold;
+}
+
+@keyframes glitch {
+  0%, 100% {
+    transform: none;
+    opacity: 1;
+    text-shadow: 
+      3px 3px var(--cyber-blue),
+      -3px -3px var(--cyber-green);
+  }
+  7% {
+    transform: skew(-1deg, -1deg);
+    opacity: 0.8;
+    text-shadow: 
+      4px 4px var(--cyber-blue),
+      -4px -4px var(--cyber-green);
+  }
+  10% {
+    transform: none;
+    opacity: 1;
+    text-shadow: 
+      3px 3px var(--cyber-blue),
+      -3px -3px var(--cyber-green);
+  }
+  27% {
+    transform: none;
+    opacity: 1;
+    text-shadow: 
+      3px 3px var(--cyber-blue),
+      -3px -3px var(--cyber-green);
+  }
+  30% {
+    transform: skew(1deg, -1deg);
+    opacity: 0.8;
+    text-shadow: 
+      -4px 4px var(--cyber-blue),
+      4px -4px var(--cyber-green);
+  }
+  35% {
+    transform: none;
+    opacity: 1;
+    text-shadow: 
+      3px 3px var(--cyber-blue),
+      -3px -3px var(--cyber-green);
+  }
+}
+
+@keyframes glitch-effect {
+  0% {
+    transform: translate(0);
+  }
+  20% {
+    transform: translate(-3px, 3px);
+  }
+  40% {
+    transform: translate(-3px, -3px);
+  }
+  60% {
+    transform: translate(3px, 3px);
+  }
+  80% {
+    transform: translate(3px, -3px);
+  }
+  100% {
+    transform: translate(0);
+  }
+}
+
+@keyframes magic-pulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px var(--cyber-green),
+      0 0 20px var(--cyber-blue),
+      0 0 30px var(--cyber-pink);
+  }
+  50% {
+    text-shadow: 
+      0 0 20px var(--cyber-green),
+      0 0 40px var(--cyber-blue),
+      0 0 60px var(--cyber-pink),
+      0 0 80px var(--cyber-green);
+  }
+}
+
+@keyframes typing {
+  0%, 100% {
+    width: 0;
+    border-color: transparent;
+  }
+  10%, 90% {
+    width: 100%;
+    border-color: var(--cyber-green);
+  }
+}
+
+@media (max-width: 768px) {
+  .cyber-glitch,
+  .agent-text {
+    font-size: 3rem;
+  }
+  
+  .cyber-line {
+    font-size: 0.9rem;
+  }
+}
